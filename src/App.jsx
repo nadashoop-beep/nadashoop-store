@@ -62,39 +62,104 @@ const INITIAL_PRODUCTS = [
     name_en: 'NADASHOOP Pro Smart Watch',
     price: 249,
     wholesalePrice: 155,
-    category: 'إلكترونيات',
+    category: 'الساعات',
     badge: 'الأكثر مبيعاً',
     badge_fr: 'Best-seller',
     badge_en: 'Best seller',
+    description:
+      'ساعة ذكية NADASHOOP Pro ضمن تشكيلة الساعات بجودة عالية وتصميم أنيق عملي للاستعمال اليومي. متوفرة الآن في NADASHOOP مع توصيل سريع والدفع عند الاستلام.',
     image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'ns-2',
-    name: 'سماعات لاسلكية Studio',
-    name_fr: 'Écouteurs sans fil Studio',
-    name_en: 'Studio Wireless Headphones',
-    price: 199,
-    wholesalePrice: 118,
-    category: 'صوتيات',
+    name: 'عباية سوداء أنيقة مطرزة',
+    name_fr: 'Abaya noire élégante',
+    name_en: 'Elegant Black Abaya',
+    price: 299,
+    wholesalePrice: 180,
+    category: 'الملابس',
     badge: 'جديد',
     badge_fr: 'Nouveau',
     badge_en: 'New',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80'
+    description:
+      'عباية سوداء أنيقة مطرزة ضمن تشكيلة الملابس بجودة عالية وتصميم أنيق عملي للاستعمال اليومي. متوفرة الآن في NADASHOOP مع توصيل سريع والدفع عند الاستلام.',
+    image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'ns-3',
-    name: 'حقيبة ظهر مقاومة للماء',
-    name_fr: 'Sac à dos imperméable',
-    name_en: 'Waterproof Backpack',
-    price: 179,
+    name: 'طقم مكياج متكامل Matte Glow',
+    name_fr: 'Coffret maquillage Matte Glow',
+    name_en: 'Matte Glow Makeup Set',
+    price: 189,
     wholesalePrice: 105,
-    category: 'إكسسوارات',
+    category: 'المكياج',
     badge: 'مختار',
     badge_fr: 'Sélection',
     badge_en: 'Picked',
-    image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80'
+    description:
+      'طقم مكياج متكامل Matte Glow ضمن تشكيلة المكياج بجودة عالية وتصميم أنيق عملي للاستعمال اليومي. متوفرة الآن في NADASHOOP مع توصيل سريع والدفع عند الاستلام.',
+    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'ns-4',
+    name: 'طقم فرش وأدوات التجميل الاحترافية',
+    name_fr: 'Kit pinceaux et outils beauté',
+    name_en: 'Pro Beauty Tools & Brushes Kit',
+    price: 139,
+    wholesalePrice: 75,
+    category: 'أدوات التجميل',
+    badge: 'عملي',
+    badge_fr: 'Pratique',
+    badge_en: 'Practical',
+    description:
+      'طقم فرش وأدوات التجميل الاحترافية ضمن تشكيلة أدوات التجميل بجودة عالية وتصميم أنيق عملي للاستعمال اليومي. متوفرة الآن في NADASHOOP مع توصيل سريع والدفع عند الاستلام.',
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'ns-5',
+    name: 'عقد وخاتم مطلي بالذهب الفاخر',
+    name_fr: 'Parure collier et bague dorée',
+    name_en: 'Luxury Gold-Plated Jewelry Set',
+    price: 169,
+    wholesalePrice: 90,
+    category: 'المجوهرات',
+    badge: 'راقي',
+    badge_fr: 'Chic',
+    badge_en: 'Elegant',
+    description:
+      'عقد وخاتم مطلي بالذهب الفاخر ضمن تشكيلة المجوهرات بجودة عالية وتصميم أنيق عملي للاستعمال اليومي. متوفرة الآن في NADASHOOP مع توصيل سريع والدفع عند الاستلام.',
+    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80'
   }
 ];
+
+const STORE_SECTIONS = ['الملابس', 'المكياج', 'الساعات', 'أدوات التجميل', 'المجوهرات'];
+
+const SECTION_META = {
+  الكل: {
+    subtitle: 'جميع التشكيلات المختارة',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=300&q=80'
+  },
+  الملابس: {
+    subtitle: 'أزياء عصرية وعبايات راقية',
+    image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=300&q=80'
+  },
+  المكياج: {
+    subtitle: 'لمسات جمالية تدوم طويلاً',
+    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=300&q=80'
+  },
+  الساعات: {
+    subtitle: 'أناقة ودقة في كل لحظة',
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80'
+  },
+  'أدوات التجميل': {
+    subtitle: 'عناية احترافية لبشرتك',
+    image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=300&q=80'
+  },
+  المجوهرات: {
+    subtitle: 'قطع فاخرة تزيدك تألقاً',
+    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=300&q=80'
+  }
+};
 
 const WHOLESALER_FEED_ITEMS = [
   {
@@ -148,7 +213,6 @@ const UI_TRANSLATIONS = {
     allCategories: 'الكل',
     noProducts: 'لا توجد منتجات مطابقة للبحث الحالي.',
     resetFilters: 'إعادة عرض كل المنتجات',
-    yourPhoto: 'صورتك',
     addToCart: 'أضف للسلة',
     addedToCart: (name) => `تمت إضافة "${name}" إلى السلة.`,
     cartTitle: 'سلة المشتريات',
@@ -218,16 +282,10 @@ const UI_TRANSLATIONS = {
     wholesaleImported: (name) => `تم استيراد "${name}" إلى المتجر.`,
     badgeAdded: 'مضاف',
     badgeImported: 'مستورد',
-    languageLabel: 'اللغة',
     storeNameLabel: 'اسم المتجر',
     whatsappLabel: 'رقم واتساب',
     instagramLabel: 'حساب إنستغرام',
     shippingFeeLabel: 'ثمن التوصيل (DH)',
-    pageGradientLabel: 'تدرج لون الموقع',
-    accentGradientLabel: 'تدرج الهيدر والأزرار',
-    textColorLabel: 'لون الكتابة',
-    cloudNameLabel: 'Cloud Name (للرفع العام)',
-    cloudPresetLabel: 'Unsigned Upload Preset',
     logoLabel: 'شعار المتجر (اللوغو)',
     logoTooBig: 'حجم صورة اللوغو كبير بزاف (الحد الأقصى 6MB).',
     logoCloudOk: 'تم رفع اللوغو سحابياً بنجاح.',
@@ -239,27 +297,6 @@ const UI_TRANSLATIONS = {
     prodImgErr: 'تعذر تحديث صورة المنتج.',
     cloudEnabled: 'رفع سحابي مفعّل',
     localEnabled: 'وضع التخزين المحلي مفعّل',
-    gradients: {
-      page: {
-        'mocha-cream': 'موكا وكريمي',
-        'rose-gold': 'وردي ذهبي متدرج',
-        'royal-night': 'ليلي ملكي متدرج',
-        'emerald-sand': 'زمردي ورملي'
-      },
-      accent: {
-        'espresso-copper': 'إسبريسو ونحاسي',
-        'sunset-gold': 'غروب وذهبي',
-        'berry-plum': 'توتي وبرقوقي',
-        'ocean-teal': 'بحري زمردي'
-      },
-      text: {
-        auto: 'تلقائي حسب الخلفية',
-        espresso: 'بني داكن',
-        charcoal: 'فحمي أنيق',
-        ivory: 'عاجي فاتح',
-        'gold-text': 'ذهبي دافئ'
-      }
-    },
     statusMap: {
       جديدة: 'جديدة',
       'قيد التجهيز': 'قيد التجهيز',
@@ -268,6 +305,11 @@ const UI_TRANSLATIONS = {
       ملغاة: 'ملغاة'
     },
     categoryMap: {
+      الملابس: 'الملابس',
+      المكياج: 'المكياج',
+      الساعات: 'الساعات',
+      'أدوات التجميل': 'أدوات التجميل',
+      المجوهرات: 'المجوهرات',
       إلكترونيات: 'إلكترونيات',
       صوتيات: 'صوتيات',
       إكسسوارات: 'إكسسوارات',
@@ -354,7 +396,7 @@ const writeJsonStorage = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (_err) {
-    // تجاهل
+    // تجاهل أخطاء التخزين المحلي
   }
 };
 
@@ -393,17 +435,12 @@ export default function App() {
   const [pageGradientId, setPageGradientId] = useState(savedSettings.pageGradientId || 'mocha-cream');
   const [accentGradientId, setAccentGradientId] = useState(savedSettings.accentGradientId || 'espresso-copper');
   const [textColorId, setTextColorId] = useState(savedSettings.textColorId || 'auto');
-  const [language, setLanguage] = useState('ar');
   const [pinInput, setPinInput] = useState('');
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
 
   const t = UI_TRANSLATIONS.ar;
   const formatCategory = (cat) => (cat === 'الكل' ? t.allCategories : t.categoryMap?.[cat] || cat);
   const formatStatus = (st) => t.statusMap?.[st] || st;
-  const getProductName = (p) => p.name;
-  const getProductBadge = (p) => p.badge;
-  const getWholesaleName = (item) => item.name;
-  const getWholesaleSupplier = (item) => item.supplier;
 
   const [products, setProducts] = useState(() => {
     const saved = readJsonStorage(STORAGE_KEYS.products, INITIAL_PRODUCTS);
@@ -465,7 +502,7 @@ export default function App() {
     name: '',
     price: '',
     wholesalePrice: '',
-    category: 'إلكترونيات',
+    category: 'الملابس',
     badge: '',
     description: '',
     image: ''
@@ -490,7 +527,7 @@ export default function App() {
       pageGradientId,
       accentGradientId,
       textColorId,
-      language
+      language: 'ar'
     });
   }, [
     storeName,
@@ -502,8 +539,7 @@ export default function App() {
     uploadPresetInput,
     pageGradientId,
     accentGradientId,
-    textColorId,
-    language
+    textColorId
   ]);
 
   useEffect(() => {
@@ -626,6 +662,7 @@ export default function App() {
       const uploaded = await uploadImageToCloudOrLocal(compressed, 'nadashoop/products');
       const finalUrl = uploaded.url || compressed;
       setCustomProductImages((prev) => ({ ...prev, [productId]: finalUrl }));
+      setBrokenImages((prev) => ({ ...prev, [productId]: false }));
       showBanner(uploaded.isCloud ? t.prodImgCloudOk : t.prodImgLocalOk);
     } catch (_err) {
       setFormError(t.prodImgErr);
@@ -635,7 +672,7 @@ export default function App() {
   };
 
   const categories = useMemo(() => {
-    const set = new Set(['الكل']);
+    const set = new Set(['الكل', ...STORE_SECTIONS]);
     products.forEach((p) => {
       if (p.category) set.add(p.category);
     });
@@ -649,7 +686,8 @@ export default function App() {
       const matchQ =
         !q ||
         String(p.name || '').toLowerCase().includes(q) ||
-        String(p.category || '').toLowerCase().includes(q);
+        String(p.category || '').toLowerCase().includes(q) ||
+        String(p.description || '').toLowerCase().includes(q);
       return matchCat && matchQ;
     });
   }, [products, selectedCategory, searchQuery]);
@@ -802,6 +840,36 @@ export default function App() {
     }
   };
 
+  const generateAutoDescription = (name, category) => {
+    const cleanName = String(name || '').trim() || 'منتج مميز';
+    const cleanCat = String(category || '').trim();
+    const catNote = cleanCat ? ` ضمن تشكيلة ${cleanCat}` : '';
+    return `${cleanName}${catNote} بجودة عالية وتصميم أنيق عملي للاستعمال اليومي. متوفر الآن في ${storeName} مع توصيل سريع والدفع عند الاستلام.`;
+  };
+
+  const handleGenerateNewProductDesc = () => {
+    if (!newProduct.name.trim()) {
+      setFormError('اكتب اسم المنتج أولاً لتوليد الوصف التلقائي.');
+      return;
+    }
+    setFormError('');
+    setNewProduct((prev) => ({
+      ...prev,
+      description: generateAutoDescription(prev.name, prev.category)
+    }));
+  };
+
+  const handleAutoFillMissingDescriptions = () => {
+    setProducts((prev) =>
+      prev.map((p) =>
+        p.description && p.description.trim()
+          ? p
+          : { ...p, description: generateAutoDescription(p.name, p.category) }
+      )
+    );
+    showBanner('تم توليد الوصف التلقائي لجميع المنتجات.');
+  };
+
   const handleAddProduct = (e) => {
     e.preventDefault();
     const priceNum = Number(newProduct.price);
@@ -816,16 +884,26 @@ export default function App() {
     const item = {
       id: productId,
       name: newProduct.name.trim(),
-      description: newProduct.description.trim(),
+      description:
+        newProduct.description.trim() ||
+        generateAutoDescription(newProduct.name, newProduct.category),
       price: priceNum,
       wholesalePrice: Number.isFinite(wsNum) && wsNum >= 0 ? wsNum : 0,
-      category: newProduct.category || 'إلكترونيات',
+      category: newProduct.category || 'الملابس',
       badge: (newProduct.badge || t.badgeAdded).trim(),
       image: imageUrl
     };
     setProducts((prev) => [item, ...prev]);
     setCustomProductImages((prev) => ({ ...prev, [productId]: imageUrl }));
-    setNewProduct({ name: '', price: '', wholesalePrice: '', category: 'إلكترونيات', badge: '', description: '', image: '' });
+    setNewProduct({
+      name: '',
+      price: '',
+      wholesalePrice: '',
+      category: 'الملابس',
+      badge: '',
+      description: '',
+      image: ''
+    });
     setNewProductImagePreview('');
     setFormError('');
     showBanner(t.productAdded(item.name));
@@ -837,6 +915,7 @@ export default function App() {
     const imported = {
       id: `ns-ws-${Date.now()}`,
       name: item.name,
+      description: generateAutoDescription(item.name, 'جملة مختارة'),
       price: item.suggestedPrice,
       wholesalePrice: item.wholesalePrice,
       category: 'جملة مختارة',
@@ -886,9 +965,12 @@ export default function App() {
         .map((item, idx) => ({
           id: String(item.id || `ns-imp-${Date.now()}-${idx}`),
           name: String(item.name).trim(),
+          description:
+            String(item.description || '').trim() ||
+            generateAutoDescription(item.name, item.category || 'الملابس'),
           price: Number(item.price) > 0 ? Number(item.price) : 99,
           wholesalePrice: Number(item.wholesalePrice) >= 0 ? Number(item.wholesalePrice) : 0,
-          category: String(item.category || 'إلكترونيات'),
+          category: String(item.category || 'الملابس'),
           badge: String(item.badge || t.badgeImported),
           image: isSafeUrl(item.image) ? item.image.trim() : INITIAL_PRODUCTS[0].image
         }));
@@ -901,6 +983,68 @@ export default function App() {
     } finally {
       inputEl.value = '';
     }
+  };
+
+  const renderProductCard = (product, headingTag = 'h3') => {
+    const Heading = headingTag;
+    const rawImgSrc = customProductImages[product.id] || product.image;
+    const imgSrc =
+      brokenImages[product.id] || !isSafeUrl(rawImgSrc)
+        ? INITIAL_PRODUCTS[0].image
+        : rawImgSrc;
+
+    return (
+      <article
+        key={product.id}
+        className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E6D5C9] bg-[#FFFDFC] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+      >
+        <div>
+          <div className="relative aspect-square w-full overflow-hidden bg-[#F3E8E0] sm:aspect-[4/3]">
+            <img
+              src={imgSrc}
+              alt={product.name}
+              onError={() => setBrokenImages((prev) => ({ ...prev, [product.id]: true }))}
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            {product.badge && (
+              <span className="absolute top-2.5 start-2.5 rounded-full bg-[#462B20]/90 px-2.5 py-1 text-[10px] font-bold text-[#FBF5F1] backdrop-blur-sm">
+                ✦ {product.badge}
+              </span>
+            )}
+          </div>
+
+          <div className="p-3 sm:p-4">
+            <span className="text-[10px] font-bold text-[#9A6952]">
+              {formatCategory(product.category)}
+            </span>
+            <Heading className="mt-0.5 line-clamp-1 text-sm font-extrabold text-[#3B261D] sm:text-base">
+              {product.name}
+            </Heading>
+            {product.description && (
+              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#6E5346]">
+                {product.description}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="border-t border-[#F0E3DA] px-3 py-2.5 sm:px-4 sm:py-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-base font-black text-[#6F4635] sm:text-lg">
+              {product.price} <span className="text-xs font-bold">DH</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => addToCart(product)}
+              style={{ background: activeAccentGradient.css }}
+              className="rounded-xl px-3 py-2 text-[11px] font-extrabold text-white shadow-sm transition active:scale-95 sm:px-4 sm:text-xs"
+            >
+              {t.addToCart}
+            </button>
+          </div>
+        </div>
+      </article>
+    );
   };
 
   return (
@@ -981,79 +1125,129 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                style={selectedCategory === cat ? { background: activeAccentGradient.css } : undefined}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold ${
-                  selectedCategory === cat
-                    ? 'text-white'
-                    : 'border border-[#D8C0B0] bg-white text-[#5C4134]'
-                }`}
-              >
-                {formatCategory(cat)}
-              </button>
-            ))}
+          <div className="mt-6">
+            <div className="mb-2.5 flex items-center justify-between">
+              <span className="text-xs font-extrabold tracking-wide text-[#7C4F3C]">
+                تصفح حسب القسم
+              </span>
+              {selectedCategory !== 'الكل' && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('الكل')}
+                  className="text-[11px] font-bold text-[#8B5943] underline"
+                >
+                  عرض الكل
+                </button>
+              )}
+            </div>
+            <div className="flex gap-3 overflow-x-auto pb-2">
+              {categories.map((cat) => {
+                const isActive = selectedCategory === cat;
+                const meta = SECTION_META[cat] || SECTION_META['الكل'];
+                const count =
+                  cat === 'الكل'
+                    ? products.length
+                    : products.filter((p) => p.category === cat).length;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`group flex min-w-[92px] shrink-0 flex-col items-center rounded-2xl border p-2.5 transition ${
+                      isActive
+                        ? 'border-[#6F4635] bg-gradient-to-b from-[#FAF3EE] to-[#EFE0D5] shadow-md ring-2 ring-[#8B5943]/30'
+                        : 'border-[#E6D5C9] bg-white/90 hover:border-[#C79A7B] hover:bg-[#FAF3EE]'
+                    }`}
+                  >
+                    <div
+                      className={`h-14 w-14 overflow-hidden rounded-full p-0.5 transition ${
+                        isActive
+                          ? 'bg-gradient-to-tr from-[#5A3526] to-[#C88E68]'
+                          : 'bg-[#E6D5C9]'
+                      }`}
+                    >
+                      <img
+                        src={meta.image}
+                        alt={formatCategory(cat)}
+                        className="h-full w-full rounded-full object-cover"
+                      />
+                    </div>
+                    <span className="mt-2 text-xs font-extrabold text-[#3B261D]">
+                      {formatCategory(cat)}
+                    </span>
+                    <span className="mt-0.5 rounded-full bg-[#EFE2D8] px-2 py-0.5 text-[10px] font-bold text-[#6E5346]">
+                      {count} منتج
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
       <main className="mx-auto max-w-6xl px-4 pb-12">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product) => {
-            const rawImgSrc = customProductImages[product.id] || product.image;
-            const imgSrc = brokenImages[product.id] || !isSafeUrl(rawImgSrc) ? INITIAL_PRODUCTS[0].image : rawImgSrc;
-            return (
-              <article key={product.id} className="overflow-hidden rounded-2xl border border-[#E6D5C9] bg-[#FFFDFC] shadow-sm">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F3E8E0]">
-                  <img
-                    src={imgSrc}
-                    alt={getProductName(product)}
-                    onError={() => setBrokenImages((prev) => ({ ...prev, [product.id]: true }))}
-                    className="h-full w-full object-cover"
-                  />
-                  {getProductBadge(product) && (
-                    <span className="absolute top-3 start-3 rounded-full bg-[#6D4535] px-3 py-1 text-[11px] font-bold text-white">
-                      {storeName} ✦ {getProductBadge(product)}
-                    </span>
-                  )}
-                </div>
-
-                <div className="p-4">
-                  <span className="text-[11px] font-bold text-[#9A6952]">{formatCategory(product.category)}</span>
-                  <h3 className="mt-1 text-base font-bold text-[#3B261D]">{getProductName(product)}</h3>
-                  <div className="mt-4 flex items-center justify-between gap-2">
-                    <span className="text-lg font-black text-[#8B5943]">{product.price} DH</span>
-                    <div className="flex items-center gap-2">
-                      <label className="cursor-pointer rounded-xl border border-[#D8C0B0] bg-[#FAF3EE] px-2.5 py-2 text-xs font-semibold text-[#5E4235]">
-                        <span className="flex items-center gap-1">
-                          <Upload className="h-3.5 w-3.5" />
-                          {t.yourPhoto}
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => handleProductImageUpload(product.id, e)}
-                        />
-                      </label>
+        {selectedCategory === 'الكل' && !searchQuery.trim() ? (
+          <div className="space-y-10">
+            {categories
+              .filter((cat) => cat !== 'الكل')
+              .map((sectionCat) => {
+                const sectionItems = products.filter((p) => p.category === sectionCat);
+                const meta = SECTION_META[sectionCat] || { subtitle: '' };
+                return (
+                  <section key={sectionCat} className="space-y-4">
+                    <div className="flex items-center justify-between rounded-2xl border border-[#E2CFC2] bg-[#FFFDFC]/90 px-4 py-3 shadow-sm">
+                      <div className="flex items-center gap-3">
+                        <span className="h-8 w-1.5 rounded-full bg-gradient-to-b from-[#6F4635] to-[#B6846B]" />
+                        <div>
+                          <h3 className="text-base font-black text-[#3B261D] sm:text-lg">
+                            {formatCategory(sectionCat)}
+                          </h3>
+                          {meta.subtitle && (
+                            <p className="text-[11px] text-[#7A5E50]">{meta.subtitle}</p>
+                          )}
+                        </div>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => addToCart(product)}
-                        className="rounded-xl bg-[#6F4635] px-3.5 py-2 text-xs font-extrabold text-white"
+                        onClick={() => setSelectedCategory(sectionCat)}
+                        className="rounded-xl border border-[#D8C0B0] bg-[#FAF3EE] px-3 py-1.5 text-xs font-extrabold text-[#6F4635] transition hover:bg-[#EFE2D8]"
                       >
-                        {t.addToCart}
+                        عرض الكل ({sectionItems.length})
                       </button>
                     </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                    {sectionItems.length === 0 ? (
+                      <p className="rounded-2xl border border-[#E6D5C9] bg-[#FFFDFC] p-6 text-center text-xs text-[#7A5E50]">
+                        لا توجد منتجات في قسم {formatCategory(sectionCat)} حالياً.
+                      </p>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                        {sectionItems.map((product) => renderProductCard(product, 'h4'))}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="space-y-3 rounded-2xl border border-[#E2CFC2] bg-[#FFFDFC] p-10 text-center text-sm text-[#7A5E50]">
+            <p>{t.noProducts}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('الكل');
+              }}
+              className="rounded-xl border border-[#D8C0B0] bg-[#FAF3EE] px-4 py-2 text-xs font-bold text-[#5C4134]"
+            >
+              {t.resetFilters}
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {filteredProducts.map((product) => renderProductCard(product, 'h3'))}
+          </div>
+        )}
       </main>
 
       {isCartOpen && (
@@ -1061,7 +1255,7 @@ export default function App() {
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-[#FFFDFB] p-5 text-[#3B261D]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between border-b pb-3">
               <h3 className="font-extrabold">{t.cartTitle}</h3>
-              <button type="button" onClick={() => setIsCartOpen(false)}>
+              <button type="button" onClick={() => setIsCartOpen(false)} aria-label={t.closeCart}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -1076,14 +1270,14 @@ export default function App() {
                       <p className="text-xs text-[#7A5E50]">{item.price} {t.unitPriceSuffix}</p>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <button type="button" onClick={() => updateQty(item.id, -1)} className="rounded-lg bg-[#E6D3C6] p-2">
+                      <button type="button" onClick={() => updateQty(item.id, -1)} className="rounded-lg bg-[#E6D3C6] p-2" aria-label={t.decreaseQty}>
                         <Minus className="h-3.5 w-3.5" />
                       </button>
                       <span className="w-6 text-center text-xs font-bold">{item.quantity}</span>
-                      <button type="button" onClick={() => updateQty(item.id, 1)} className="rounded-lg bg-[#E6D3C6] p-2">
+                      <button type="button" onClick={() => updateQty(item.id, 1)} className="rounded-lg bg-[#E6D3C6] p-2" aria-label={t.increaseQty}>
                         <Plus className="h-3.5 w-3.5" />
                       </button>
-                      <button type="button" onClick={() => updateQty(item.id, -item.quantity)} className="rounded-lg p-2 text-rose-600">
+                      <button type="button" onClick={() => updateQty(item.id, -item.quantity)} className="rounded-lg p-2 text-rose-600" aria-label={t.removeItem}>
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -1128,7 +1322,7 @@ export default function App() {
                 <Store className="h-5 w-5 text-[#8B5943]" />
                 <h3 className="font-extrabold">{t.adminTitlePrefix} {storeName}</h3>
               </div>
-              <button type="button" onClick={() => setIsAdminOpen(false)}>
+              <button type="button" onClick={() => setIsAdminOpen(false)} aria-label={t.closeAdmin}>
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -1141,6 +1335,7 @@ export default function App() {
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value)}
                   placeholder="••••••"
+                  aria-label={t.adminPinAria}
                   className="w-full rounded-xl border px-3.5 py-2.5 text-sm"
                 />
                 {formError && <p className="text-xs font-semibold text-rose-600">{formError}</p>}
@@ -1202,6 +1397,13 @@ export default function App() {
                       <button type="button" onClick={handleExportCatalog} className="rounded-xl border bg-white px-3 py-1.5 text-xs font-bold">
                         {t.exportCatalog}
                       </button>
+                      <button
+                        type="button"
+                        onClick={handleAutoFillMissingDescriptions}
+                        className="rounded-xl border border-[#C79A7B] bg-[#F3E6DC] px-3 py-1.5 text-xs font-bold text-[#6F4635]"
+                      >
+                        ✨ وصف تلقائي لكل المنتجات
+                      </button>
                       <label className="cursor-pointer rounded-xl border bg-white px-3 py-1.5 text-xs font-bold">
                         {t.importCatalog}
                         <input type="file" accept="application/json" className="hidden" onChange={handleImportCatalogFile} />
@@ -1211,7 +1413,17 @@ export default function App() {
                     <form onSubmit={handleAddProduct} className="grid grid-cols-1 gap-2.5 rounded-2xl bg-[#FAF3EE] p-4 sm:grid-cols-2">
                       <input type="text" placeholder={t.newProdNamePh} value={newProduct.name} onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })} className="rounded-xl border bg-white px-3 py-2 text-xs" />
                       <input type="number" placeholder={t.newProdPricePh} value={newProduct.price} onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })} className="rounded-xl border bg-white px-3 py-2 text-xs" />
-                      <input type="text" placeholder={t.newProdCatPh} value={newProduct.category} onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })} className="rounded-xl border bg-white px-3 py-2 text-xs" />
+                      <select
+                        value={newProduct.category}
+                        onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
+                        className="rounded-xl border bg-white px-3 py-2 text-xs font-semibold text-[#3B261D]"
+                      >
+                        {STORE_SECTIONS.map((sec) => (
+                          <option key={sec} value={sec}>
+                            {sec}
+                          </option>
+                        ))}
+                      </select>
                       <input type="text" placeholder="شارة المنتج" value={newProduct.badge} onChange={(e) => setNewProduct({ ...newProduct, badge: e.target.value })} className="rounded-xl border bg-white px-3 py-2 text-xs" />
                       <input type="url" placeholder={t.newProdImgPh} value={newProduct.image} onChange={(e) => setNewProduct({ ...newProduct, image: e.target.value })} className="rounded-xl border bg-white px-3 py-2 text-xs" />
                       <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border bg-white px-3 py-2 text-xs font-bold">
@@ -1219,6 +1431,23 @@ export default function App() {
                         <span>رفع صورة</span>
                         <input type="file" accept="image/*" className="hidden" onChange={handleNewProductFileUpload} />
                       </label>
+                      <div className="col-span-full flex gap-2">
+                        <textarea
+                          rows={2}
+                          placeholder="وصف المنتج (أو اتركه فارغاً للتوليد التلقائي)"
+                          value={newProduct.description}
+                          onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
+                          className="flex-1 rounded-xl border bg-white px-3 py-2 text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={handleGenerateNewProductDesc}
+                          className="shrink-0 rounded-xl border border-[#C79A7B] bg-[#F3E6DC] px-3 py-2 text-xs font-bold text-[#6F4635]"
+                        >
+                          ✨ وصف تلقائي
+                        </button>
+                      </div>
+                      {formError && <p className="col-span-full text-xs font-semibold text-rose-600">{formError}</p>}
                       <button type="submit" className="col-span-full rounded-xl bg-[#6F4635] py-2 text-xs font-extrabold text-white">
                         {t.addProductBtn}
                       </button>
@@ -1226,14 +1455,21 @@ export default function App() {
 
                     <div className="space-y-2">
                       {products.map((p) => (
-                        <div key={p.id} className="flex items-center justify-between rounded-xl bg-[#FAF3EE] px-3 py-2 text-xs">
-                          <div>
+                        <div key={p.id} className="flex items-center justify-between gap-2 rounded-xl bg-[#FAF3EE] px-3 py-2 text-xs">
+                          <div className="min-w-0">
                             <p className="font-bold">{p.name}</p>
                             <p className="text-[#7A5E50]">{p.category} • {p.price} DH</p>
+                            {p.description && <p className="truncate text-[11px] text-[#6E5346]">{p.description}</p>}
                           </div>
-                          <button type="button" onClick={() => handleDeleteProduct(p.id)} className="p-2 text-rose-600">
-                            <Trash2 className="h-4 w-4" />
-                          </button>
+                          <div className="flex shrink-0 items-center gap-1">
+                            <label className="cursor-pointer rounded-lg border bg-white p-2 text-[#6F4635]" title="تغيير صورة المنتج">
+                              <Upload className="h-4 w-4" />
+                              <input type="file" accept="image/*" className="hidden" onChange={(e) => handleProductImageUpload(p.id, e)} />
+                            </label>
+                            <button type="button" onClick={() => handleDeleteProduct(p.id)} className="p-2 text-rose-600" aria-label={t.deleteProductAria}>
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1245,8 +1481,8 @@ export default function App() {
                     {WHOLESALER_FEED_ITEMS.map((item) => (
                       <div key={item.id} className="flex items-center justify-between rounded-2xl bg-[#FAF3EE] p-3.5 text-xs">
                         <div>
-                          <p className="font-bold">{getWholesaleName(item)}</p>
-                          <p className="text-[#7A5E50]">{t.wholesaleMeta(getWholesaleSupplier(item), item.wholesalePrice, item.suggestedPrice)}</p>
+                          <p className="font-bold">{item.name}</p>
+                          <p className="text-[#7A5E50]">{t.wholesaleMeta(item.supplier, item.wholesalePrice, item.suggestedPrice)}</p>
                         </div>
                         <button type="button" onClick={() => handleImportWholesale(item)} className="rounded-xl bg-[#6F4635] px-3 py-1.5 font-extrabold text-white">
                           {t.importWholesaleBtn}
