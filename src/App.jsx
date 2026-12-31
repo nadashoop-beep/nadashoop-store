@@ -30,6 +30,13 @@ const isSafeUrl = (value) => {
 
 const getSafeEnv = () => {
   try {
+    if (typeof import.meta !== 'undefined' && import.meta.env) {
+      return import.meta.env;
+    }
+  } catch (_err) {
+    // ignore
+  }
+  try {
     if (typeof globalThis !== 'undefined' && globalThis.__VITE_ENV__) {
       return globalThis.__VITE_ENV__;
     }
@@ -559,8 +566,12 @@ export default function App() {
   const [shippingFee, setShippingFee] = useState(
     Number.isFinite(Number(savedSettings.shippingFee)) ? Number(savedSettings.shippingFee) : 25
   );
-  const [cloudNameInput, setCloudNameInput] = useState(savedSettings.cloudinaryCloudName || envCloudName);
-  const [uploadPresetInput, setUploadPresetInput] = useState(savedSettings.cloudinaryUploadPreset || envUploadPreset);
+  const [cloudNameInput, setCloudNameInput] = useState(
+    savedSettings.cloudinaryCloudName || envCloudName || 'bl8lkp5l'
+  );
+  const [uploadPresetInput, setUploadPresetInput] = useState(
+    savedSettings.cloudinaryUploadPreset || envUploadPreset || 'nadashoop_preset'
+  );
 
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState('');
@@ -640,8 +651,10 @@ export default function App() {
     return Array.isArray(saved) ? saved : [];
   });
 
-  const activeCloudName = String(cloudNameInput || envCloudName || '').trim();
-  const activeUploadPreset = String(uploadPresetInput || envUploadPreset || '').trim();
+  const activeCloudName = String(cloudNameInput || envCloudName || 'bl8lkp5l').trim();
+  const activeUploadPreset = String(
+    uploadPresetInput || envUploadPreset || 'nadashoop_preset'
+  ).trim();
   const hasCloudinaryUpload = Boolean(activeCloudName && activeUploadPreset);
 
   useEffect(() => {
@@ -650,7 +663,10 @@ export default function App() {
       storeWhatsapp: String(storeWhatsapp || '').replace(/[^\d]/g, '').slice(0, 20),
       instagramHandle: String(instagramHandle || '').slice(0, 40),
       adminPin: String(adminPin || 'nada&ziko2024').slice(0, 24),
-      shippingFee: Number.isFinite(Number(shippingFee)) && Number(shippingFee) >= 0 ? Number(shippingFee) : 25,
+      shippingFee:
+        Number.isFinite(Number(shippingFee)) && Number(shippingFee) >= 0
+          ? Number(shippingFee)
+          : 25,
       cloudinaryCloudName: String(cloudNameInput || '').trim().slice(0, 80),
       cloudinaryUploadPreset: String(uploadPresetInput || '').trim().slice(0, 80),
       language
@@ -738,7 +754,11 @@ export default function App() {
   };
 
   const uploadImageToCloudOrLocal = async (dataUrl, folder = 'nadashoop') => {
-    if (!hasCloudinaryUpload || !dataUrl || !dataUrl.startsWith('data:image/')) {
+    if (!dataUrl || !dataUrl.startsWith('data:image/')) {
+      return { url: dataUrl, isCloud: false };
+    }
+    if (!hasCloudinaryUpload) {
+      setFormError('ناقص Cloud Name أو Upload Preset فالإعدادات.');
       return { url: dataUrl, isCloud: false };
     }
     try {
@@ -746,15 +766,26 @@ export default function App() {
       formData.append('file', dataUrl);
       formData.append('upload_preset', activeUploadPreset);
       formData.append('folder', folder);
+
       const response = await fetch(
         `https://api.cloudinary.com/v1_1/${encodeURIComponent(activeCloudName)}/image/upload`,
         { method: 'POST', body: formData }
       );
-      if (!response.ok) return { url: dataUrl, isCloud: false };
-      const data = await response.json();
-      if (data && isSafeUrl(data.secure_url)) return { url: data.secure_url, isCloud: true };
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const msg = data?.error?.message || `Cloudinary HTTP ${response.status}`;
+        setFormError(`فشل الرفع لـ Cloudinary: ${msg}`);
+        return { url: dataUrl, isCloud: false };
+      }
+      if (data && isSafeUrl(data.secure_url)) {
+        setFormError('');
+        return { url: data.secure_url, isCloud: true };
+      }
+      setFormError('Cloudinary رجّع رد بلا رابط صحيح.');
       return { url: dataUrl, isCloud: false };
     } catch (_err) {
+      setFormError('تعذر الاتصال بـ Cloudinary (تحقق من الإنترنت أو CORS).');
       return { url: dataUrl, isCloud: false };
     }
   };
@@ -869,14 +900,19 @@ export default function App() {
       const finalUrl = uploaded.url || processed;
       setNewProductImagePreview(finalUrl);
       setNewProduct((prev) => ({ ...prev, image: finalUrl }));
-      showBanner('تم تجهيز صورة المنتج بإطار العلامة.');
+      showBanner(
+        uploaded.isCloud
+          ? 'تم رفع الصورة لـ Cloudinary بنجاح.'
+          : 'تحذير: الصورة بقات محلية (ما طلعاتش لـ Cloudinary).'
+      );
     } finally {
       inputEl.value = '';
     }
   };
 
   const openProductDetail = (product) => {
-    const colors = Array.isArray(product.colors) && product.colors.length ? product.colors : ['افتراضي'];
+    const colors =
+      Array.isArray(product.colors) && product.colors.length ? product.colors : ['افتراضي'];
     const variants =
       Array.isArray(product.variants) && product.variants.length ? product.variants : ['قياسي'];
     setActiveProductDetail(product);
@@ -954,7 +990,11 @@ export default function App() {
   );
 
   const totalAmount = useMemo(
-    () => cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1), 0),
+    () =>
+      cart.reduce(
+        (sum, item) => sum + Number(item.price || 0) * Number(item.quantity || 1),
+        0
+      ),
     [cart]
   );
 
@@ -1178,7 +1218,9 @@ export default function App() {
           .map((line) => line.trim())
           .filter(Boolean)
           .map((line) => {
-            const [name, category, wholesalePrice, suggestedPrice] = line.split(',').map((s) => s.trim());
+            const [name, category, wholesalePrice, suggestedPrice] = line
+              .split(',')
+              .map((s) => s.trim());
             return {
               name,
               category: CORE_CATEGORIES.includes(category) ? category : 'أدوات التجميل',
@@ -1346,7 +1388,10 @@ export default function App() {
                 cat === 'الكل'
                   ? INITIAL_PRODUCTS[0].image
                   : categoryImages[cat] || DEFAULT_CATEGORY_IMAGES[cat] || INITIAL_PRODUCTS[0].image;
-              const thumb = brokenImages[`cat-${cat}`] || !isSafeUrl(rawThumb) ? INITIAL_PRODUCTS[0].image : rawThumb;
+              const thumb =
+                brokenImages[`cat-${cat}`] || !isSafeUrl(rawThumb)
+                  ? INITIAL_PRODUCTS[0].image
+                  : rawThumb;
               const active = selectedCategory === cat;
 
               return (
@@ -1518,7 +1563,9 @@ export default function App() {
                               type="button"
                               onClick={() => setDetailImageIndex(idx)}
                               className={`h-14 w-14 overflow-hidden rounded-xl border ${
-                                detailImageIndex === idx ? 'border-[#6F4635] ring-2 ring-[#6F4635]' : ''
+                                detailImageIndex === idx
+                                  ? 'border-[#6F4635] ring-2 ring-[#6F4635]'
+                                  : ''
                               }`}
                             >
                               <img src={src} alt="" className="h-full w-full object-cover" />
