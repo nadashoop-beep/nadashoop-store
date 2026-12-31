@@ -574,12 +574,21 @@ export default function App() {
     savedSettings.cloudinaryUploadPreset || envUploadPreset || 'nadashoop_preset'
   );
 
+  const activeCloudName = String(cloudNameInput || envCloudName || '').trim();
+  const activeUploadPreset = String(uploadPresetInput || envUploadPreset || '').trim();
+  const hasCloudinaryUpload = Boolean(activeCloudName && activeUploadPreset);
+
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
   const [pinInput, setPinInput] = useState('');
 
   const [products, setProducts] = useState(() => {
     const saved = readJsonStorage(STORAGE_KEYS.products, INITIAL_PRODUCTS);
     return Array.isArray(saved) && saved.length > 0 ? saved : INITIAL_PRODUCTS;
+  });
+
+  const [ordersLog, setOrdersLog] = useState(() => {
+    const saved = readJsonStorage(STORAGE_KEYS.orders, []);
+    return Array.isArray(saved) ? saved : [];
   });
 
   const [categoryImages, setCategoryImages] = useState(() => {
@@ -605,7 +614,99 @@ export default function App() {
     const saved = readJsonStorage(STORAGE_KEYS.suppliers, DEFAULT_SUPPLIERS);
     return Array.isArray(saved) ? saved : DEFAULT_SUPPLIERS;
   });
-  const [newSupplier, setNewSupplier] =
+  const [newSupplier, setNewSupplier] = useState({ name: '', url: '' });
+
+  const [cart, setCart] = useState([]);
+  const [customer, setCustomer] = useState({
+    firstName: '',
+    lastName: '',
+    phone: '',
+    city: '',
+    confirmed: false
+  });
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('الكل');
+  const [brokenImages, setBrokenImages] = useState({});
+
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [adminTab, setAdminTab] = useState('orders');
+  const [logoTapCount, setLogoTapCount] = useState(0);
+
+  const [activeProductDetail, setActiveProductDetail] = useState(null);
+  const [detailColor, setDetailColor] = useState('');
+  const [detailVariant, setDetailVariant] = useState('');
+  const [detailImageIndex, setDetailImageIndex] = useState(0);
+
+  const [copiedMessage, setCopiedMessage] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [syncSuccessBanner, setSyncSuccessBanner] = useState('');
+  const [studioFrameMode, setStudioFrameMode] = useState('none');
+  const [wholesaleImportText, setWholesaleImportText] = useState('');
+  const [newProductImagePreview, setNewProductImagePreview] = useState('');
+  const [newProduct, setNewProduct] = useState({
+    name: '',
+    price: '',
+    wholesalePrice: '',
+    category: 'الملابس',
+    badge: '',
+    colorsText: '',
+    variantsText: '',
+    description: '',
+    image: ''
+  });
+
+  const saveStoreState = async (payload) => {
+    if (!supabase) return;
+    try {
+      await supabase.from('store_state').upsert({ id: 'main', data: payload });
+    } catch (_err) {
+      // ignore
+    }
+  };
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('store_state')
+          .select('data')
+          .eq('id', 'main')
+          .maybeSingle();
+        if (!active || error || !data?.data) return;
+        const d = data.data;
+        if (Array.isArray(d.products) && d.products.length > 0) setProducts(d.products);
+        if (Array.isArray(d.orders)) setOrdersLog(d.orders);
+        if (d.categoryImages && typeof d.categoryImages === 'object') {
+          setCategoryImages((prev) => ({ ...prev, ...d.categoryImages }));
+        }
+        if (d.customProductImages && typeof d.customProductImages === 'object') {
+          setCustomProductImages(d.customProductImages);
+        }
+        if (Array.isArray(d.suppliers)) setSuppliers(d.suppliers);
+        if (d.settings && typeof d.settings === 'object') {
+          if (d.settings.storeName) setStoreName(d.settings.storeName);
+          if (d.settings.storeWhatsapp) setStoreWhatsapp(d.settings.storeWhatsapp);
+          if (d.settings.instagramHandle) setInstagramHandle(d.settings.instagramHandle);
+          if (d.settings.adminPin) setAdminPin(d.settings.adminPin);
+          if (Number.isFinite(Number(d.settings.shippingFee))) {
+            setShippingFee(Number(d.settings.shippingFee));
+          }
+          if (['ar', 'fr', 'en'].includes(d.settings.language)) {
+            setLanguage(d.settings.language);
+          }
+        }
+      } catch (_err) {
+        // ignore
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     const nextSettings = {
       storeName: String(storeName || 'NADASHOOP').slice(0, 60),
